@@ -1,6 +1,12 @@
 import { GoogleGenAI } from "@google/genai";
 
-const ai = new GoogleGenAI({ apiKey: import.meta.env.VITE_GEMINI_API_KEY });
+let ai = null;
+try {
+  // Use a fallback string if undefined so the app doesn't crash on Vercel deployment
+  ai = new GoogleGenAI({ apiKey: import.meta.env.VITE_GEMINI_API_KEY || "missing_key" });
+} catch (e) {
+  console.warn("Failed to initialize GoogleGenAI", e);
+}
 const GEMINI_MODEL = "gemini-2.5-flash";
 
 const haversineKm = (lat1, lon1, lat2, lon2) => {
